@@ -15,7 +15,7 @@ router.post('/users', async (req, res) => {
     res.status(201).json({ user: { _id: user._id, name: user.name, email: user.email }, token })
   } catch (e) {
     logger.error('api-user-router', 'Error creating user', { email: req.body.email, error: e.message })
-    res.status(400).json({ error: e.message })
+    res.status(400).json({ error:"Something went wrong, please check the provided data and try again" })
   }
 })
 
