@@ -10,6 +10,7 @@
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.19.0",
     "cookie-parser": "^1.4.5",
+    "dotenv": "^17.4.2",
     "express": "^4.17.1",
     "hbs": "^4.1.1",
     "jsonwebtoken": "^8.5.1",
@@ -30,7 +31,9 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "env-cmd -f ./config/dev.env nodemon --watch src --watch templates --ext js,hbs src/index.js",
-    "test": "env-cmd -f ./config/test.env jest --runInBand"
+    "test": "env-cmd -f ./config/test.env jest --runInBand",
+    "seed": "env-cmd -f ./config/dev.env node seedDatabase.js",
+    "delete-db": "env-cmd -f ./config/dev.env node deleteDb.js"
   },
   "jest": {
     "testEnvironment": "node",

@@ -19,23 +19,21 @@ const getTagByName = async (name) => {
 
 const resolveExistingTagNames = async (tagInput) => {
   logger.debug('tag-service', 'Resolving existing tag names from input', { tagInput })
-const tagNames = Array.isArray(tagInput) ? tagInput : [tagInput];
-const normalizedNames = [...new Set(tagNames
-  .map((tag) => (tag || '').toString().trim())
-  .filter((tag) => tag.length > 0))];
+  const tagNames = Array.isArray(tagInput) ? tagInput : [tagInput];
+  const normalizedNames = [...new Set(tagNames
+    .map((tag) => (tag || '').toString().trim())
+    .filter((tag) => tag.length > 0))];
 
-const existingTags = await Tags.find({ name: { $in: normalizedNames } });
+  const existingTags = await Tags.find({ name: { $in: normalizedNames } });
 
-const existingTagNames = existingTags.map(tag => tag.name);
-
-const notFound = normalizedNames.filter(name => !existingTagNames.includes(name));
+  const notFound = normalizedNames.filter(name => !existingTags.some(tag => tag.name === name));
 
   if (notFound.length > 0) {
     logger.warn('tag-service', 'Some tags not found', { notFound })
     throw new Error(`Tag(s) not found: ${notFound.join(', ')}. Please create tags first in the Tags section.`)
   }
 
-  return tagNames
+  return existingTags
 }
 
 const createTag = async (data) => {
@@ -49,7 +47,7 @@ const createTag = async (data) => {
     logger.warn('tag-service', 'No valid tag names provided')
     throw new Error('At least one valid tag name is required')
   }
- 
+
   const bulkOps = uniqueTagNames.map((name) => ({
     updateOne: {
       filter: { name },
