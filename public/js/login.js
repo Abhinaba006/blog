@@ -34,6 +34,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const email = signupForm.querySelector('#email').value.trim()
       const password = signupForm.querySelector('#password').value.trim()
 
+      // validation
+      if (!name || !email || !password) {
+        showAuthError(signupForm, 'All fields are required')
+        return
+      }
+
+      // email format validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailRegex.test(email)) {
+        showAuthError(signupForm, 'Please enter a valid email address')
+        return
+      }
+
       try {
         const response = await fetch('/api/users', {
           method: 'POST',

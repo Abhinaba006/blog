@@ -5,6 +5,11 @@ const logger = require('../utils/logger')
 const createUser = async (userData) => {
   try {
     logger.debug('user-service', 'Creating new user', { email: userData.email })
+    const existingUser = await User.findOne({ email: userData.email })
+    if (existingUser) {
+      logger.warn('user-service', 'User already exists', { email: userData.email })
+      throw new Error('User with this email already exists')
+    }
     const user = new User(userData)
     await user.save()
     const token = await user.generateAuthToken()
