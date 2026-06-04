@@ -24,8 +24,8 @@ const BlogsSchema = new mongoose.Schema({
         required:true,
         default:false
     },
-    tagsName: [{
-        type: mongoose.Schema.Types.String,
+    tags: [{
+        type: mongoose.Schema.Types.ObjectId,
         ref: 'Tags'
     }]
 })
