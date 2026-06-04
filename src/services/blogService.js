@@ -85,12 +85,12 @@ const createBlog = async (data) => {
   try {
     logger.debug('blog-service', 'Creating new blog', { title: data.title, author: data.author, tags: data.tags })
     
-    let tagNames = []
+    let tagsName = []
     if (data.tags && data.tags.length > 0) {
-      tagNames = await resolveTagNames(data.tags)
+      tagsName = await resolveTagNames(data.tags)
     }
 
-    logger.debug('blog-service', 'Resolved tag names', { tagNames: tagNames })
+    logger.debug('blog-service', 'Resolved tag names', { tagNames: tagsName })
 
     const blog = new Blogs({
       title: data.title,
